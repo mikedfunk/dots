@@ -263,6 +263,7 @@ export CODEX_HOME="$XDG_CONFIG_HOME/codex"
 export PRE_COMMIT_COLOR="always"
 
 export PSQL_PAGER="pspg --clipboard-app=3"
+export SKILL_EVAL_LLM_PROVIDER=nv_build
 
 # set PLANTUML_LIMIT_SIZE=8192
 

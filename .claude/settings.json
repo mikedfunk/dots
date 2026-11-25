@@ -165,16 +165,17 @@
     "refreshInterval": 10
   },
   "enabledPlugins": {
-    "context-mode@context-mode": false,
+    "context-mode@context-mode": true,
     "design@synced": false,
     "ponytail@ponytail": true,
     "saatchi-art-claude-plugins@local-desktop-app-uploads": false,
-    "lua-lsp@claude-plugins-official": true,
+    "lua-lsp@claude-plugins-official": false,
     "agent-usage-guard@agent-usage-guard": false,
     "image-view@claude-image-view": false,
     "tokeneconomizer@tokeneconomizer": true,
-    "floorplan@floorplan": true,
-    "saatchi-design@saatchi-art-claude-plugins": true
+    "floorplan@floorplan": false,
+    "saatchi-design@saatchi-art-claude-plugins": true,
+    "saatchi-internal-apps@synced": false
   },
   "extraKnownMarketplaces": {
     "anthropic-agent-skills": {
@@ -242,6 +243,18 @@
         "source": "github",
         "repo": "saatchiart/claude-plugins"
       }
+    },
+    "cnu-mods": {
+      "source": {
+        "source": "github",
+        "repo": "cnu/claude-mods"
+      }
+    },
+    "claude-code-sketch": {
+      "source": {
+        "source": "github",
+        "repo": "allen-hsu/claude-code-sketch"
+      }
     }
   },
   "outputStyle": "Attention-kind",
@@ -298,6 +311,7 @@
     ]
   },
   "effortLevel": "medium",
+  "pluginConfigs": {},
   "remote": {
     "defaultEnvironmentId": "env_01Ms6ux1gNokT47tNB5tcdGy"
   },
