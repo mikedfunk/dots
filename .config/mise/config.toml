@@ -89,6 +89,7 @@ ansible = "latest"
 "go:golang.org/x/tools/cmd/godoc" = "latest"
 "npm:agent-desktop" = "latest"
 "pipx:skillevaluator" = "latest"
+"npm:@earendil-works/pi-coding-agent" = "latest"
 # opencode = "latest" # not latest >:(
 
 [tools."http:akamai-cli"]
