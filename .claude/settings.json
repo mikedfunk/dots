@@ -156,11 +156,22 @@
           }
         ]
       }
+    ],
+    "Notification": [
+      {
+        "matcher": "permission_prompt|idle_prompt|elicitation_dialog|elicitation_url_dialog|agent_needs_input",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash '/Users/mikefunk/.support/claude-notification-to-file.sh'"
+          }
+        ]
+      }
     ]
   },
   "statusLine": {
     "type": "command",
-    "command": "bunx -y ccstatusline",
+    "command": "bunx --bun ccstatusline",
     "padding": 0,
     "refreshInterval": 10
   },

@@ -11,7 +11,6 @@ export XDG_DATA_HOME="$HOME"/.local/share
 export XDG_STATE_HOME="$HOME"/.local/state
 export XDG_CACHE_HOME="$HOME"/.cache
 export XDG_BIN_DIR="$HOME"/.local/bin
-export TMUXINATOR_CONFIG="$HOME"/.config/tmuxinator
 
 # p10k instant prompt (must be first) {{{
 # Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
@@ -180,6 +179,8 @@ export SOLARGRAPH_CACHE="$XDG_CACHE_HOME"/solargraph
 export TERMINFO="$XDG_DATA_HOME"/terminfo
 export TERMINFO_DIRS="$XDG_DATA_HOME"/terminfo:/usr/share/terminfo
 export TMUXP_CONFIGDIR="$XDG_CONFIG_HOME"/tmuxp
+export TMUXINATOR_CONFIG="$XDG_CONFIG_HOME"/tmuxinator
+export PI_CODING_AGENT_DIR="$XDG_CONFIG_HOME"/pi/agent
 
 # }}}
 
