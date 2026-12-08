@@ -38,6 +38,7 @@ tap "atlassian/homebrew-acli" # atlassian acli for jira, etc.
 tap "buo/cask-upgrade" # for `brew cu`
 tap "grishka/grishka" # neardrop
 tap "mikedfunk/zoomhider" # zoomhider
+tap "pulkitxm/tap" # quinjet
 
 # }}}
 
@@ -356,6 +357,7 @@ brew "autossh" # ssh that reconnects (I use this a lot for tunnels, etc)
 brew "btop" # another top/atop/glances/htop alternative, apparently the most popular
 brew "curl" # http cli tool. Included with mac of course, but this gives me the updated version. Also needed for phpenv https://github.com/phpenv/phpenv/issues/90#issuecomment-550538864 and for asdf.
 brew "entr" # file watcher (I use this a lot in my shell functions)
+brew "firefoxpwa"
 brew "gettext" # this includes envsubst which I use in my ~/.zshrc
 brew "gh" # new github cli (problems on mise)
 brew "git"
@@ -383,6 +385,7 @@ brew "pngpaste" # save image from clipboard to file
 brew "privoxy" # turn a socks5 proxy into an http proxy. Used when VPN is down to tunnel kubectl through an http proxy which forwards to a socks5 proxy.
 brew "pspg" # , args: ["HEAD"] # "postgres pager" also useful for mysql, etc.
 brew "qcachegrind" # like kcachegrind which is useful for profiling php apps with xdebug (usage: cli `qcachegrind ./cachegrind.out.*`)
+brew "quinjet" # I use the MCP only. This is a git CLI UI alternative written in rust.
 brew "scrcpy" if OS.mac? # mirror android screen
 brew "spicetify-cli" # spotify app customization via cli NOTE: this is kind of useless without "spicetify marketplace", which is a separate install via github shell script. https://spicetify.app
 brew "syncthing" # sync files between devices. Dashboard: http://localhost:8384 . `brew services start syncthing`
@@ -391,6 +394,7 @@ brew "tailspin" # tail colorizer (usage: "..." | tspin)
 brew "the_silver_searcher" # awesome fast grep replacement: `ag --help` see also: ripgrep (mise version doesn't work right for some reason)
 brew "tig" # git? tig! (note: this requires asciidoc)
 brew "toot" # mastodon cli/tui client
+brew "wakeonlan" # send wakeonlan requests - I use this for my PC
 brew "watch" # Executes a program periodically, showing output fullscreen (an npm package which is a child dependency of another sometimes replaces this binary: https://www.npmjs.com/package/watch . If so, just `brew link --overwrite watch` )
 brew "watchman" # needed for `jest --watch` https://github.com/cm-pliser-tdd-by-example/tdd-by-example-js/issues/10
 brew "wget" # latest version

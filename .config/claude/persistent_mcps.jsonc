@@ -5,5 +5,12 @@
         "headers": {
             "CONTEXT7_API_KEY": "$CONTEXT7_API_KEY"
         }
+    },
+    // see https://github.com/pulkitxm/quinjet/blob/main/docs/guides/graftcode.md . This is specifically for their graftcode mcp which apparently saves tokens when interacting with git/github.
+    "quinjet": {
+        "command": "quinjet",
+        "args": [
+            "mcp"
+        ]
     }
 }
