@@ -185,7 +185,7 @@
     "image-view@claude-image-view": false,
     "tokeneconomizer@tokeneconomizer": true,
     "floorplan@floorplan": false,
-    "saatchi-design@saatchi-art-claude-plugins": true,
+    "saatchi-design@saatchi-art-claude-plugins": false,
     "saatchi-internal-apps@synced": false
   },
   "extraKnownMarketplaces": {
