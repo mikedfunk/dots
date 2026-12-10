@@ -1,7 +1,7 @@
 {
   "bash-language-server": "5.8.1",
   "biome": "2.6.9",
-  "black": "26.10.1",
+  "black": "26.12.0",
   "bqls": "v0.8.9",
   "checkmake": "v0.3.2",
   "codebook": "v0.4.1",

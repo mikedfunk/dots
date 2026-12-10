@@ -11,6 +11,7 @@
 
 .config/git/config-saatchi
 .config/tmuxinator/work*.yml
+.config/zoom-my-notes/config.toml
 
 Code/saatchi/**/.gitlint
 Code/saatchi/**/.ignore
@@ -24,11 +25,6 @@ Code/saatchi/**/mago.toml
 Code/saatchi/**/mise.toml
 Code/saatchi/**/fnox.toml
 Code/saatchi/**/pyrightconfig.json
-
-Library/LaunchAgents/launched.mike.saatchi-tunnel.autossh.plist
-Library/LaunchAgents/com.mikefunk.zoom-scrum.plist
-
-.claude/commands/saatchi-ship
 
 # }}}
 
