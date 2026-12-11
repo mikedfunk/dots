@@ -19,6 +19,9 @@ require("lazy").setup({
     -- import any extras modules here
     -- moved here instead of ~/.config/nvim/lazyvim.json so I can use .lazy.lua to import these only when needed
     -- :LazyExtras to see available extras
+    -- { import = "lazyvim.plugins.extras.ai.sidekick" },
+    { import = "lazyvim.plugins.extras.ai.copilot-native" },
+    -- { import = "lazyvim.plugins.extras.util.octo" },
     { import = "lazyvim.plugins.extras.coding.luasnip" },
     { import = "lazyvim.plugins.extras.coding.mini-surround" },
     { import = "lazyvim.plugins.extras.coding.yanky" },
@@ -47,7 +50,6 @@ require("lazy").setup({
     { import = "lazyvim.plugins.extras.ui.treesitter-context" },
     { import = "lazyvim.plugins.extras.util.dot" },
     { import = "lazyvim.plugins.extras.util.mini-hipatterns" },
-    -- { import = "lazyvim.plugins.extras.util.octo" },
 
     { import = "lazyvim.plugins.extras.editor.outline" }, -- must be _after_ edgy
 

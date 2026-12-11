@@ -263,19 +263,31 @@
     "cloudflare-bindings": {
         "type": "http",
         "url": "https://bindings.mcp.cloudflare.com/mcp"
+    },
+    // NOTE: uses existing `sf` CLI logins (sysop user). Aliases from `sf org list`.
+    // WARNING: prod org, be careful with writes
+    "salesforce_DANGEROUS_prod": {
+        "command": "bunx",
+        "args": [
+            "--bun",
+            "@salesforce/mcp@latest",
+            "--orgs",
+            "DMTPROD",
+            "--toolsets",
+            "all"
+        ]
+    },
+    "salesforce_qa": {
+        "command": "bunx",
+        "args": [
+            "--bun",
+            "@salesforce/mcp@latest",
+            "--orgs",
+            "DMTQA",
+            "--toolsets",
+            "all"
+        ]
     }
-    // Salesforce sucks as we all know so this is extremely complicated to set up of course
-    // "salesforce": {
-    //     "command": "bunx",
-    //     "args": [
-    // "--bun",
-    //         "@salesforce/mcp@latest",
-    //         "--orgs",
-    //         "saatchiart",
-    //         "--toolsets",
-    //         "all"
-    //     ]
-    // },
     // TODO: this requires Zendesk full admin access to add an API key (or oauth app) which I don't have.
     // https://saatchiart.zendesk.com/admin/apps-integrations/apis/zendesk-api/settings
     // "zendesk": {
