@@ -299,6 +299,8 @@ return {
             cwin = { "0", "14", "bold" }, -- selected "tab" aka window in tmux
             ["win.dim"] = { "244", "235" },
             ["cwin.dim"] = { "117", "14", "bold" },
+            pane = { "240" }, -- inactive pane border (fg only)
+            cpane = { "172" }, -- active pane border: orange
           }
           if vim.fn.exists(":MyTmuxline") == 2 then
             vim.api.nvim_del_user_command("MyTmuxline")
@@ -335,6 +337,8 @@ return {
           bg = { "16", "8" }, -- statusline background between sections
           win = { "16", "8" }, -- unselected "tab" aka window in tmux
           cwin = { "231", "14", "bold" }, -- selected "tab" aka window in tmux
+          pane = { "250" }, -- inactive pane border (fg only)
+          cpane = { "172" }, -- active pane border: orange
         }
         vim.cmd("command! MyTmuxline :Tmuxline | TmuxlineSnapshot! ~/.config/tmux/tmuxline-light.conf") -- apply tmuxline settings or snapshot to file
       end

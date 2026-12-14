@@ -413,7 +413,6 @@ brew "zsh" # awesome bash shell replacement
 # cask "aionui" # AI UI like ChatGPT app but for multiple providers
 # cask "alt-tab" # windows-style app switcher (with previews)
 # cask "android-platform-tools" # adb, etc.
-# cask "anki" # flash cards
 # cask "beekeeper-studio" # sql editor... but it costs money to have more than 2 filters and export multiple tables??
 # cask "betterdiscord-installer" if OS.mac? # hacks for discord native app (no longer supported)
 # cask "bettertouchtool" # with a config file this lets me vimify any cocoa app https://raw.githubusercontent.com/Vincent-Carrier/CocoaVim/master/CocoaVim.bttpreset
@@ -585,6 +584,7 @@ brew "zsh" # awesome bash shell replacement
 # cask "zappy" # screenshot and video recorder (buggy solid black screenshots and pins, also privacy concerns)
 # cask "zdoom" # doom, hexen, heretic, etc.
 # cask "zoom" # zoom video conferencing (installed and managed via my company)
+cask "anki" # flash cards
 cask "bitwarden" # mas upgrades are a pain
 cask "cold-turkey-blocker" if OS.mac? # blocks distracting website access so I can work (reddit, discord, youtube, etc.). tags: focus, distractions
 cask "dbeaver-community" # used for postgresql GUI
@@ -604,6 +604,7 @@ cask "meetingbar" if OS.mac? # full screen notifications for zoom meetings
 cask "microsoft-openjdk@17" # Needed for groovy-language-server
 cask "moonlight" # game streaming
 cask "neardrop" if OS.mac? # android nearby devices drop
+cask "rex-app" # rex terminal multiplexer
 cask "rustdesk" # PC remote admin client
 cask "sequel-ace" if OS.mac? # Maintained fork of sequel pro. See also: table-plus. (mac only)
 cask "session-manager-plugin" # aws cli plugin. needed to set up AWS session manager as a proxy command in an SSH config.

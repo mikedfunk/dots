@@ -1,7 +1,49 @@
 -- vim: set foldmethod=marker:
 vim.b.autoformat = false -- too slow
 vim.bo.commentstring = "// %s"
+-- -- class open, methods closed (lsp folding)
 -- vim.wo.foldlevel = 1
+
+-- -- fold imports + reopen docblocks. lsp ranges arrive async, so retry until they exist
+-- local buf, tries = vim.api.nvim_get_current_buf(), 0
+-- local function tidy_folds()
+--   tries = tries + 1
+--   if vim.api.nvim_get_current_buf() ~= buf or tries > 20 then
+--     return
+--   end
+--   local first = vim.fn.search("^use ", "nw")
+--   if first == 0 then
+--     return
+--   end
+--   pcall(vim.lsp.foldclose, "imports")
+--   if vim.fn.foldclosed(first) == -1 then
+--     return vim.defer_fn(tidy_folds, 250)
+--   end
+--   for l, text in ipairs(vim.api.nvim_buf_get_lines(buf, 0, -1, false)) do
+--     if text:match("^%s*/%*%*") and vim.fn.foldclosed(l) == l then
+--       vim.cmd(l .. "foldopen") -- no lsp foldopen(kind) exists
+--     end
+--   end
+-- end
+-- vim.defer_fn(tidy_folds, 250)
+
+-- fold only imports on open. lsp ranges arrive async, so retry until they exist
+local buf, tries = vim.api.nvim_get_current_buf(), 0
+local function fold_imports()
+  tries = tries + 1
+  if vim.api.nvim_get_current_buf() ~= buf or tries > 20 then
+    return
+  end
+  local first = vim.fn.search("^use ", "nw")
+  if first == 0 then
+    return
+  end
+  pcall(vim.lsp.foldclose, "imports")
+  if vim.fn.foldclosed(first) == -1 then
+    vim.defer_fn(fold_imports, 250)
+  end
+end
+vim.defer_fn(fold_imports, 250)
 
 -- moved from autocmds.lua
 -- vim.cmd("norm mz")

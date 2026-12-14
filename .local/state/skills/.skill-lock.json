@@ -202,6 +202,16 @@
       "sourceUrl": "https://github.com/ykdojo/claude-code-tips.git",
       "updatedAt": "2026-07-29T21:28:29.525Z"
     },
+    "rex-claude": {
+      "commit": "e0013f8d5b2527f66e2ca2cc7c279328b65fbd64",
+      "installedAt": "2026-12-12T02:27:15.169Z",
+      "skillFolderHash": "c5cf23f8cd5217fd83ac687f9d76acde77c85267",
+      "skillPath": "cli-tool/components/skills/productivity/rex-claude/SKILL.md",
+      "source": "davila7/claude-code-templates",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/davila7/claude-code-templates.git",
+      "updatedAt": "2026-12-12T02:27:15.169Z"
+    },
     "saatchi-build-status": {
       "installedAt": "2026-03-23T17:32:42.571Z",
       "skillFolderHash": "2507bab8cb15cf05d37b000f712dbdfdf19b9ccb1ca069abaf118d604a6a5d46",

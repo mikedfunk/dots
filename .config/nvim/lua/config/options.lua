@@ -188,8 +188,8 @@ vim.env.PATH = table.concat(vim.fn.systemlist({ "mise", "where", "node", "latest
 
 -- vim-markdown (builtin) {{{
 -- https://github.com/tpope/vim-markdown
-vim.g["markdown_fold_style"] = "nested"
-vim.g["markdown_folding"] = 1
+-- vim.g["markdown_fold_style"] = "nested"
+-- vim.g["markdown_folding"] = 1
 -- vim.g['markdown_syntax_conceal'] = 0
 vim.g["markdown_minlines"] = 100
 
