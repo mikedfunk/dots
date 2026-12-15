@@ -1,4 +1,10 @@
 #!/usr/bin/env bash
+
+# Askpass mode: sudo re-runs this script to get the password (see _sudo_setup).
+if [ -n "${BOOTSTRAP_PW_FILE:-}" ] && [ "$#" -gt 0 ]; then
+    [ -s "$BOOTSTRAP_PW_FILE" ] || { read -rsp "sudo password: " pw </dev/tty; echo >/dev/tty; printf %s "$pw" >"$BOOTSTRAP_PW_FILE"; }
+    cat "$BOOTSTRAP_PW_FILE"; exit
+fi
 # yadm bootstrap: machine setup and upgrades. Runs automatically after `yadm clone`.
 # Toggle what runs by commenting/uncommenting the calls at the bottom.
 
@@ -13,23 +19,17 @@ failed=()
 # Run a step; remember its name if it fails so the summary at the end is honest.
 _run() { "$@" || failed+=("$1"); }
 
-# Prompt for sudo once up front (some casks need it) and keep it alive until the script exits.
-_sudo_keepalive() {
+# Homebrew runs `sudo --reset-timestamp` on every call, so a kept-alive ticket can't survive.
+# Instead sudo tries Touch ID (pam_tid) first, else calls this script as SUDO_ASKPASS (see top),
+# which asks once and caches the password in a 0600 temp file removed on exit.
+_sudo_setup() {
     [ "$system_type" = "Darwin" ] || return 0
-    sudo -v || return 1
-    # macOS expires the sudo timestamp after 5 idle minutes; long brew steps
-    # exceed that, so refresh it every 30s. Capture the loop PID explicitly —
-    # $! inside an EXIT trap expands at trap-fire time and is fragile if later
-    # steps background their own jobs. Echo if a refresh ever fails so a dying
-    # keepalive is visible instead of silently expiring mid-run.
-    while kill -0 "$$" 2>/dev/null; do
-        sudo -n true 2>/dev/null || echo "sudo keepalive: timestamp refresh failed" >&2
-        sleep 30
-    done &
-    _sudo_keepalive_pid=$!
-    # Intentional: expand the PID now, not at EXIT.
-    # shellcheck disable=SC2064
-    trap "kill ${_sudo_keepalive_pid} 2>/dev/null" EXIT
+    _pw_file=$(mktemp) || return 1
+    trap 'rm -f "$_pw_file"' EXIT
+    export BOOTSTRAP_PW_FILE="$_pw_file" SUDO_ASKPASS="$0"
+    sudo -A -v || return 1
+    grep -qs pam_tid /etc/pam.d/sudo_local ||
+        echo 'auth sufficient pam_tid.so' | sudo -A tee /etc/pam.d/sudo_local >/dev/null
 }
 
 _change_shell_to_zsh() {
@@ -224,7 +224,7 @@ _clear_evalcache() {
     rm -f "$ZSH_EVALCACHE_DIR"/init-*.sh
 }
 
-_sudo_keepalive
+_sudo_setup
 _run _change_shell_to_zsh
 _run _create_code_dir_if_missing
 _run _create_zsh_history_dir_if_missing
