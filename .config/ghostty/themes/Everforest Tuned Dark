@@ -1,0 +1,23 @@
+# Copied from iTerm profile "Everforest Dark Hard tuned"
+background = #1e2326
+foreground = #e2dfd8
+cursor-color = #e69875
+cursor-text = #4c3743
+selection-background = #4c3743
+selection-foreground = #d3c6aa
+palette = 0=#859289
+palette = 1=#e67e80
+palette = 2=#a7c080
+palette = 3=#dbbc7f
+palette = 4=#7fbbb3
+palette = 5=#d699b6
+palette = 6=#83c092
+palette = 7=#f2efdf
+palette = 8=#a6b0a0
+palette = 9=#ec9ea0
+palette = 10=#bdd0a0
+palette = 11=#e4cd9f
+palette = 12=#9fccc6
+palette = 13=#e0b2c8
+palette = 14=#a2d0ad
+palette = 15=#fffbef

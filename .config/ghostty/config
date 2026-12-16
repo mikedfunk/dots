@@ -1,0 +1,14 @@
+# Mirrors iTerm profile: Everforest, Iosevka NFM 14, block cursor, Option = Alt
+theme = light:Everforest Tuned Light,dark:Everforest Tuned Dark
+font-family = Iosevka NFM
+font-size = 14
+# macOS font smoothing: iTerm text is heavier by default
+font-thicken = true
+cursor-style = block
+macos-option-as-alt = true
+# tmux owns tabs/splits; keep Ghostty minimal
+window-save-state = never
+# non-native fullscreen: no titlebar, square corners, no separate Space
+fullscreen = non-native
+macos-non-native-fullscreen = true
+confirm-close-surface = false
