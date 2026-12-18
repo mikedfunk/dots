@@ -494,6 +494,11 @@
     ]
   },
   "effortLevel": "medium",
+  "modelSettings": {
+    "claude-sonnet-5-5": {
+      "effortLevel": "low"
+    }
+  },
   "pluginConfigs": {},
   "remote": {
     "defaultEnvironmentId": "env_01Ms6ux1gNokT47tNB5tcdGy"
@@ -533,10 +538,5 @@
       "**routine under <user>/ prefix**: None configured"
     ]
   },
-  "voiceEnabled": true,
-  "modelSettings": {
-    "claude-sonnet-5-5": {
-      "effortLevel": "low"
-    }
-  }
+  "voiceEnabled": true
 }
