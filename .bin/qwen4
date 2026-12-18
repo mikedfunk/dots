@@ -4,6 +4,40 @@
 PC_HOST="${QWEN4_PC_HOST:-battlestation}"
 action="${1:-start}"
 
+case "$action" in
+  start|stop|status|restart) ;;
+  -h|--help|help)
+    cat <<'EOF'
+Usage: qwen4 [command]
+
+Control the Qwen4 llama.cpp server on the gaming PC (battlestation)
+from the Mac, over SSH/Tailscale. On demand only - no service,
+no autostart, fans only spin while the model is in use.
+
+Commands:
+  start     Wake the PC if asleep, start llama-server, wait until ready
+            (default when no command is given)
+  stop      Stop llama-server
+  status    Show whether llama-server is running and healthy
+  restart   Stop, then start (e.g. to apply new flags/context size)
+  help      Show this help (-h, --help also work)
+
+Once ready, the server answers at http://<pc-tailnet-ip>:8080/v1
+(pi provider: qwen4-pc). Server log on the PC: %USERPROFILE%\qwen4.log
+
+Environment:
+  QWEN4_PC_MAC    PC Ethernet MAC, enables Wake-on-LAN on start/restart
+                  (set in your shell profile, not committed)
+  QWEN4_PC_HOST   ssh host alias for the PC (default: battlestation)
+EOF
+    exit 0
+    ;;
+  *)
+    echo "Unknown command: $action (try: qwen4 --help)" >&2
+    exit 1
+    ;;
+esac
+
 # Resolve the tailnet hostname from ssh config for the wake/ping check,
 # so no IP needs to live in this script.
 PC_ADDR="$(ssh -G "$PC_HOST" 2>/dev/null | awk '/^hostname /{print $2}')"
@@ -23,4 +57,4 @@ fi
 # RemoteCommand=none: the battlestation ssh config entry sets a RemoteCommand
 # for interactive sessions, which ssh refuses to combine with a command.
 ssh -o RemoteCommand=none -o RequestTTY=no -o ConnectTimeout=10 "$PC_HOST" \
-  "powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Users\\foomo\\gaming-pc-setup\\scripts\\qwen4.ps1 $action"
+  "& C:\\Users\\foomo\\gaming-pc-setup\\scripts\\qwen4.ps1 $action"

@@ -1,0 +1,49 @@
+{
+  "providers": {
+    "ollama": {
+      "api": "openai-completions",
+      "apiKey": "ollama",
+      "baseUrl": "http://100.103.128.16:11434/v1",
+      "models": [
+        {
+          "_launch": true,
+          "contextWindow": 40960,
+          "id": "qwen3:8b",
+          "input": [
+            "text"
+          ],
+          "reasoning": true
+        },
+        {
+          "_launch": true,
+          "contextWindow": 262144,
+          "id": "qwen3.5:9b",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true
+        }
+      ]
+    },
+    "qwen4-pc": {
+      "api": "openai-completions",
+      "apiKey": "dummy",
+      "baseUrl": "http://100.103.128.16:8080/v1",
+      "compat": {
+        "supportsDeveloperRole": false
+      },
+      "models": [
+        {
+          "contextWindow": 131072,
+          "id": "unsloth/Qwen4-35B-A3B-GGUF:UD-IQ4_XS",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true
+        }
+      ]
+    }
+  }
+}

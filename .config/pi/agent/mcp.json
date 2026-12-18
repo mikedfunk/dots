@@ -1,0 +1,310 @@
+{
+  "mcpServers": {
+    "context7": {
+      "url": "https://mcp.context7.com/mcp",
+      "headers": {
+        "CONTEXT7_API_KEY": "${CONTEXT7_API_KEY}"
+      },
+      "enabled": false,
+      "exposure": "deferred"
+    },
+    "quinjet": {
+      "command": "quinjet",
+      "args": [
+        "mcp"
+      ],
+      "enabled": false,
+      "exposure": "deferred"
+    },
+    "habitica": {
+      "command": "bunx",
+      "args": [
+        "--bun",
+        "github:mikedfunk/habitica-mcp-server#v0.2.4"
+      ],
+      "enabled": false,
+      "exposure": "deferred"
+    },
+    "gmail": {
+      "command": "bunx",
+      "args": [
+        "--bun",
+        "@gongrzhe/server-gmail-autoauth-mcp@latest",
+        "--client",
+        "claude"
+      ],
+      "enabled": false,
+      "exposure": "deferred"
+    },
+    "dbeaver": {
+      "command": "bunx",
+      "args": [
+        "--bun",
+        "dbeaver-mcp-server"
+      ],
+      "enabled": false,
+      "exposure": "deferred"
+    },
+    "constructor-docs": {
+      "url": "https://docs.constructor.com/mcp",
+      "enabled": false,
+      "exposure": "deferred"
+    },
+    "figma": {
+      "url": "https://mcp.figma.com/mcp",
+      "enabled": false,
+      "exposure": "deferred"
+    },
+    "opensearch_prod": {
+      "command": "uvx",
+      "args": [
+        "--python",
+        "3.12",
+        "opensearch-mcp-server-py@latest"
+      ],
+      "env": {
+        "OPENSEARCH_URL": "${OPENSEARCH_PROD_URL}",
+        "OPENSEARCH_NO_AUTH": "true"
+      },
+      "enabled": false,
+      "exposure": "deferred"
+    },
+    "opensearch_qa": {
+      "command": "uvx",
+      "args": [
+        "--python",
+        "3.12",
+        "opensearch-mcp-server-py@latest"
+      ],
+      "env": {
+        "OPENSEARCH_URL": "${OPENSEARCH_QA_URL}",
+        "OPENSEARCH_NO_AUTH": "true"
+      },
+      "enabled": false,
+      "exposure": "deferred"
+    },
+    "sequel-ace": {
+      "url": "http://127.0.0.1:8765/mcp",
+      "enabled": false,
+      "exposure": "deferred"
+    },
+    "sentry": {
+      "url": "https://mcp.sentry.dev/mcp",
+      "enabled": false,
+      "exposure": "deferred"
+    },
+    "typeform": {
+      "url": "https://api.typeform.com/mcp",
+      "enabled": false,
+      "exposure": "deferred"
+    },
+    "obsidian": {
+      "command": "uvx",
+      "args": [
+        "--directory",
+        "/Users/mikefunk/Notes",
+        "mcp-obsidian"
+      ],
+      "env": {
+        "OBSIDIAN_API_KEY": "${OBSIDIAN_API_KEY}"
+      },
+      "enabled": false,
+      "exposure": "deferred"
+    },
+    "snyk": {
+      "command": "snyk",
+      "args": [
+        "mcp",
+        "-t",
+        "stdio"
+      ],
+      "enabled": false,
+      "exposure": "deferred"
+    },
+    "aws-knowledge-mcp-server": {
+      "command": "uvx",
+      "args": [
+        "fastmcp",
+        "run",
+        "https://knowledge-mcp.global.api.aws"
+      ],
+      "enabled": false,
+      "exposure": "deferred"
+    },
+    "awslabs-eks-mcp-server": {
+      "command": "uvx",
+      "args": [
+        "awslabs.eks-mcp-server@latest",
+        "--allow-sensitive-data-access"
+      ],
+      "env": {
+        "FASTMCP_LOG_LEVEL": "ERROR",
+        "AWS_PROFILE": "${AWS_PROFILE}"
+      },
+      "enabled": false,
+      "exposure": "deferred"
+    },
+    "awslabs-cloudwatch-mcp-server": {
+      "command": "uvx",
+      "args": [
+        "awslabs.cloudwatch-mcp-server@latest"
+      ],
+      "env": {
+        "AWS_PROFILE": "${AWS_PROFILE}",
+        "FASTMCP_LOG_LEVEL": "ERROR"
+      },
+      "enabled": false,
+      "exposure": "deferred"
+    },
+    "awslabs-cost-explorer-mcp-server": {
+      "command": "uvx",
+      "args": [
+        "awslabs.cost-explorer-mcp-server@latest"
+      ],
+      "env": {
+        "FASTMCP_LOG_LEVEL": "ERROR",
+        "AWS_PROFILE": "${AWS_PROFILE}"
+      },
+      "enabled": false,
+      "exposure": "deferred"
+    },
+    "apple-mcp": {
+      "command": "bunx",
+      "args": [
+        "--bun",
+        "apple-mcp@latest"
+      ],
+      "enabled": false,
+      "exposure": "deferred"
+    },
+    "github": {
+      "url": "https://api.githubcopilot.com/mcp/",
+      "headers": {
+        "Authorization": "Bearer ${GITHUB_TOKEN}"
+      },
+      "enabled": false,
+      "exposure": "deferred"
+    },
+    "klaviyo": {
+      "url": "https://mcp.klaviyo.com/mcp",
+      "enabled": false,
+      "exposure": "deferred"
+    },
+    "postman": {
+      "url": "https://mcp.postman.com/minimal",
+      "headers": {
+        "Authorization": "Bearer ${POSTMAN_API_TOKEN}"
+      },
+      "enabled": false,
+      "exposure": "deferred"
+    },
+    "youtube-transcript": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/jkawamoto/mcp-youtube-transcript",
+        "mcp-youtube-transcript"
+      ],
+      "enabled": false,
+      "exposure": "deferred"
+    },
+    "playwright": {
+      "command": "bunx",
+      "args": [
+        "--bun",
+        "@playwright/mcp@latest",
+        "--browser",
+        "chromium",
+        "--user-data-dir",
+        "/Users/mikefunk/.config/playwright-mcp"
+      ],
+      "enabled": false,
+      "exposure": "deferred"
+    },
+    "slack": {
+      "command": "bunx",
+      "args": [
+        "--bun",
+        "slack-mcp-server@latest",
+        "--transport",
+        "stdio"
+      ],
+      "env": {
+        "SLACK_MCP_XOXC_TOKEN": "${SLACK_MCP_XOXC_TOKEN}",
+        "SLACK_MCP_XOXD_TOKEN": "${SLACK_MCP_XOXD_TOKEN}",
+        "SLACK_MCP_USER_AGENT": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:144.0) Gecko/20100101 Firefox/144.0",
+        "SLACK_MCP_ADD_MESSAGE_TOOL": "true",
+        "SLACK_MCP_ADD_MESSAGE_UNFURLING": "true",
+        "SLACK_MCP_CACHE_TTL": "720h"
+      },
+      "enabled": false,
+      "exposure": "deferred"
+    },
+    "atlassian": {
+      "url": "https://mcp.atlassian.com/v2/mcp",
+      "enabled": false,
+      "exposure": "deferred"
+    },
+    "bitwarden": {
+      "command": "/Users/mikefunk/.support/bitwarden-mcp-helper.sh",
+      "env": {
+        "BW_SESSION": "${BW_SESSION}"
+      },
+      "enabled": false,
+      "exposure": "deferred"
+    },
+    "orcasecurity": {
+      "url": "https://mcp.orcasecurity.io",
+      "exposure": "deferred"
+    },
+    "storybook": {
+      "url": "http://localhost:6006/mcp",
+      "enabled": false,
+      "exposure": "deferred"
+    },
+    "tree-sitter": {
+      "command": "uvx",
+      "args": [
+        "mcp-server-tree-sitter"
+      ],
+      "enabled": false,
+      "exposure": "deferred"
+    },
+    "cloudflare-observability": {
+      "url": "https://observability.mcp.cloudflare.com/mcp",
+      "enabled": false,
+      "exposure": "deferred"
+    },
+    "cloudflare-bindings": {
+      "url": "https://bindings.mcp.cloudflare.com/mcp",
+      "enabled": false,
+      "exposure": "deferred"
+    },
+    "salesforce_DANGEROUS_prod": {
+      "command": "bunx",
+      "args": [
+        "--bun",
+        "@salesforce/mcp@latest",
+        "--orgs",
+        "DMTPROD",
+        "--toolsets",
+        "all"
+      ],
+      "enabled": false,
+      "exposure": "deferred"
+    },
+    "salesforce_qa": {
+      "command": "bunx",
+      "args": [
+        "--bun",
+        "@salesforce/mcp@latest",
+        "--orgs",
+        "DMTQA",
+        "--toolsets",
+        "all"
+      ],
+      "enabled": false,
+      "exposure": "deferred"
+    }
+  }
+}
