@@ -1,60 +1,68 @@
 #!/bin/zsh
-# qwen4 [start|stop|status|restart] - control llama-server on the gaming PC.
-# Set QWEN4_PC_MAC in your shell profile to enable Wake-on-LAN.
-PC_HOST="${QWEN4_PC_HOST:-battlestation}"
-action="${1:-start}"
+# qwen4 - shortcut for controlling the Qwen4 model via localai.
+#
+#   qwen4            status of qwen4   (localai status qwen4)
+#   qwen4 start      localai start qwen4
+#   qwen4 switch     localai switch qwen4
+#   qwen4 restart    localai restart qwen4
+#   qwen4 stop       localai stop qwen4  (stops only qwen4, never puli)
+#
+# Note: bare "qwen4" used to mean start; it now means status, matching
+# bare "localai". All wake/SSH logic lives in the localai script next
+# to this one in ~/.bin.
 
-case "$action" in
-  start|stop|status|restart) ;;
-  -h|--help|help)
-    cat <<'EOF'
-Usage: qwen4 [command]
+model_name="qwen4"
+model_display_name="Qwen4"
 
-Control the Qwen4 llama.cpp server on the gaming PC (battlestation)
-from the Mac, over SSH/Tailscale. On demand only - no service,
-no autostart, fans only spin while the model is in use.
+print_usage() {
+  cat <<EOF
+Usage: $model_name [command]
+
+Control the $model_display_name model on the gaming PC. This is a thin
+wrapper over localai; see "localai --help" for the full picture.
 
 Commands:
-  start     Wake the PC if asleep, start llama-server, wait until ready
-            (default when no command is given)
-  stop      Stop llama-server
-  status    Show whether llama-server is running and healthy
-  restart   Stop, then start (e.g. to apply new flags/context size)
+  status    Show whether $model_name is running (default; bare "$model_name")
+  start     Wake the PC if asleep, start $model_name, wait until ready
+  switch    Wake if needed, stop the current model, start $model_name
+  restart   Wake if needed, then restart $model_name
+  stop      Stop $model_name only (never wakes the PC just to stop)
   help      Show this help (-h, --help also work)
-
-Once ready, the server answers at http://<pc-tailnet-ip>:8080/v1
-(pi provider: qwen4-pc). Server log on the PC: %USERPROFILE%\qwen4.log
-
-Environment:
-  QWEN4_PC_MAC    PC Ethernet MAC, enables Wake-on-LAN on start/restart
-                  (set in your shell profile, not committed)
-  QWEN4_PC_HOST   ssh host alias for the PC (default: battlestation)
 EOF
+}
+
+if (( $# > 1 )); then
+  echo "$model_name: too many arguments: $*" >&2
+  echo "Try: $model_name --help" >&2
+  exit 2
+fi
+
+requested_action="${1:-status}"
+
+case "$requested_action" in
+  -h|--help|help)
+    print_usage
     exit 0
     ;;
+  status|start|switch|restart|stop) ;;
   *)
-    echo "Unknown command: $action (try: qwen4 --help)" >&2
-    exit 1
+    echo "$model_name: unknown command: $requested_action" >&2
+    echo "Try: $model_name --help" >&2
+    exit 2
     ;;
 esac
 
-# Resolve the tailnet hostname from ssh config for the wake/ping check,
-# so no IP needs to live in this script.
-PC_ADDR="$(ssh -G "$PC_HOST" 2>/dev/null | awk '/^hostname /{print $2}')"
-
-if [[ "$action" == (start|restart) ]] && ! ping -c 1 -t 2 "$PC_ADDR" >/dev/null 2>&1; then
-  if [[ -n "$QWEN4_PC_MAC" ]]; then
-    echo "Waking $PC_HOST..."
-    wakeonlan "$QWEN4_PC_MAC" >/dev/null
-    for i in {1..30}; do
-      ping -c 1 -t 2 "$PC_ADDR" >/dev/null 2>&1 && break
-      sleep 2
-    done
+# Prefer the localai installed alongside this script; fall back to PATH.
+script_directory="${0:A:h}"
+localai_command="$script_directory/localai"
+if [[ ! -x "$localai_command" ]]; then
+  if (( $+commands[localai] )); then
+    localai_command="localai"
+  else
+    echo "$model_name: cannot find the localai command (looked in $script_directory and on PATH)." >&2
+    echo "Install localai, qwen4, and puli together in ~/.bin." >&2
+    exit 1
   fi
-  ping -c 1 -t 2 "$PC_ADDR" >/dev/null 2>&1 || { echo "$PC_HOST unreachable"; exit 1; }
 fi
 
-# RemoteCommand=none: the battlestation ssh config entry sets a RemoteCommand
-# for interactive sessions, which ssh refuses to combine with a command.
-ssh -o RemoteCommand=none -o RequestTTY=no -o ConnectTimeout=10 "$PC_HOST" \
-  "& C:\\Users\\foomo\\gaming-pc-setup\\scripts\\qwen4.ps1 $action"
+exec "$localai_command" "$requested_action" "$model_name"

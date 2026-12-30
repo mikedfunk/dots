@@ -3,7 +3,8 @@
   "env": {
     "BASH_MAX_OUTPUT_LENGTH": "150000",
     "ENABLE_TOOL_SEARCH": "true",
-    "CLAUDE_CODE_ENABLE_FUNCTION_HOOKS": "1"
+    "CLAUDE_CODE_ENABLE_FUNCTION_HOOKS": "1",
+    "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE": "60"
   },
   "attribution": {
     "commit": "",
@@ -281,7 +282,23 @@
       "Bash(grep .env.bak)",
       "Bash(grep *.env.*.local)"
     ],
-    "defaultMode": "auto"
+    "defaultMode": "auto",
+    "ask": [
+      "mcp__orcasecurity__add_alert_comment",
+      "mcp__orcasecurity__change_alert_score",
+      "mcp__orcasecurity__dismiss_alert",
+      "mcp__orcasecurity__mark_asset_as_crown_jewel",
+      "mcp__orcasecurity__snooze_alert",
+      "mcp__orcasecurity__update_alert_status",
+      "mcp__orcasecurity__verify_alert",
+      "mcp__orcasecurity-oauth__add_alert_comment",
+      "mcp__orcasecurity-oauth__change_alert_score",
+      "mcp__orcasecurity-oauth__dismiss_alert",
+      "mcp__orcasecurity-oauth__mark_asset_as_crown_jewel",
+      "mcp__orcasecurity-oauth__snooze_alert",
+      "mcp__orcasecurity-oauth__update_alert_status",
+      "mcp__orcasecurity-oauth__verify_alert"
+    ]
   },
   "model": "sonnet",
   "skillOverrides": {
@@ -302,12 +319,7 @@
   "hooks": {
     "SessionStart": [
       {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "\"/Users/mikefunk/.claude/hooks/context-mode-cache-heal.mjs\""
-          }
-        ]
+        "hooks": []
       },
       {
         "matcher": "^(startup|resume|clear|compact|fork)$",
@@ -325,6 +337,14 @@
             "type": "command",
             "command": "/bin/sh -c 'rex __internal session-start --agent claude --feature-session-naming=false 2>/dev/null || true'",
             "timeout": 5
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"/Users/mikefunk/.claude/hooks/context-mode-cache-heal.mjs\""
           }
         ]
       }

@@ -351,49 +351,30 @@ compdef d="docker"
 # iterm2 doesn't support kitty image protocol yet :/
 # export CLAUDE_CODE_FORCE_TERMINAL_IMAGES=1
 
-_claude_persistent_mcps() {
+_claude_mcps() {
     # note: no extra commas
     # @latest: without it bunx runs a project's node_modules/.bin/strip-json-comments (old v1, leaves trailing commas)
-    bunx strip-json-comments-cli@latest ~/.config/claude/persistent_mcps.jsonc | envsubst | jq
-}
-
-_claude_optional_mcps() {
-    # note: no extra commas
-    bunx strip-json-comments-cli@latest ~/.config/claude/optional_mcps.jsonc | envsubst | jq
+    bunx strip-json-comments-cli@latest ~/.config/claude/$1.jsonc | envsubst | jq
 }
 
 _claude_inject_mcps() {
-    local mcpServers="$1"
-    jq --argjson mcpServers "$mcpServers" '.mcpServers = $mcpServers' ~/.claude.json > ~/.claude.json.tmp \
+    # persistent_mcps.jsonc = on at launch, optional_mcps.jsonc = off at launch (enable mid-session with /mcp).
+    local persistent optional proj
+    persistent="$(_claude_mcps persistent_mcps)" && optional="$(_claude_mcps optional_mcps)" || return 1
+    proj="$(git rev-parse --show-toplevel 2>/dev/null || echo "$PWD")"
+    jq --argjson p "$persistent" --argjson o "$optional" --arg proj "$proj" '
+        .mcpServers = ($p * $o)
+        | .projects[$proj].disabledMcpServers = (((.projects[$proj].disabledMcpServers // []) + ($o | keys)) | unique)
+    ' ~/.claude.json > ~/.claude.json.tmp \
         && command mv ~/.claude.json.tmp ~/.claude.json
 }
 
 claude() {
-    # Only inject persistent MCPs into ~/.claude.json before launching.
     # An update that fails (offline, rate limited) must not stop claude from starting.
     # command claude update
     mise upgrade claude
-    _claude_inject_mcps "$(_claude_persistent_mcps)" && \
+    _claude_inject_mcps && \
     command claude "$@"
-}
-
-claude-mcp() {
-    # Always inject persistent MCPs; use fzf to select which optional ones to add.
-    local optional all_optional selected keys_json filtered merged
-    optional="$(_claude_optional_mcps)"
-
-    selected="$(echo "$optional" | jq -r 'keys[]' | fzf --multi --prompt='Optional MCPs (TAB to select, ENTER to continue) > ')"
-
-    if [[ -z "$selected" ]]; then
-        echo "No optional MCPs selected, launching with persistent MCPs only."
-    fi
-
-    keys_json="$(echo "$selected" | jq -R . | jq -s .)"
-    filtered="$(echo "$optional" | jq --argjson keys "$keys_json" \
-        'with_entries(select(.key as $k | $keys | index($k) != null))')"
-
-    merged="$(jq -s '.[0] * .[1]' <(_claude_persistent_mcps) <(echo "$filtered"))"
-    _claude_inject_mcps "$merged" && command claude "$@"
 }
 
 alias pspg="pspg --clipboard-app=3"
@@ -406,6 +387,8 @@ alias acli-login="echo $JIRA_USER_API_KEY | acli jira auth login --site $JIRA_SI
 ssh () { env TERM=screen LC_SSH_ALIAS=$1 command ssh "$@"; }
 autossh () { LC_SSH_ALIAS=$1 command autossh "$@"; }
 compdef autossh="ssh"
+
+# Local AI on the gaming PC: localai, qwen4, and puli are scripts in ~/.bin.
 
 # https://www.youtube.com/watch?v=Wl7CDe9jsuo&feature=youtu.be
 alias mv="mv -iv"

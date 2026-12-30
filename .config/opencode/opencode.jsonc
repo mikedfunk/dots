@@ -1,4 +1,25 @@
 {
-    "$schema": "https://opencode.ai/config.json",
-    "model": "openrouter/openrouter/free",
+  "$schema": "https://opencode.ai/config.json",
+  "model": "openrouter/openrouter/free",
+  "providers": {
+    "qwen4-pc": {
+      "package": "@opencode/ai/providers/openai-compatible",
+      "name": "Qwen4 PC",
+      "settings": {
+        "baseURL": "http://100.103.128.16:8080/v1",
+        "apiKey": "dummy"
+      },
+      "models": {
+        "unsloth/Qwen4-35B-A3B-GGUF:UD-IQ4_XS": {
+          "name": "Qwen4 35B A3B (PC)",
+          "capabilities": {
+            "tools": true,
+            "input": ["text", "image"],
+            "output": ["text"]
+          },
+          "limit": { "context": 131072, "input": 131072, "output": 8192 }
+        }
+      }
+    }
+  }
 }

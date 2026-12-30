@@ -233,10 +233,20 @@
             "BW_SESSION": "$BW_SESSION"
         }
     },
-    "orcasecurity": {
+    // NOTE: OAuth endpoint (browser login). Testing whether discovery_search works here; the token entry below 403s on it.
+    // NOTE: if tools look missing, check the tokeneconomizer deny list (/tokeneconomizer:toolprune) before blaming the server.
+    "orcasecurity-oauth": {
         "type": "http",
         "url": "https://mcp.orcasecurity.io"
     },
+    // Token auth: works, but discovery_search returns 403. Re-enable if the OAuth entry above doesn't pan out.
+    // "orcasecurity": {
+    //     "type": "http",
+    //     "url": "https://api.orcasecurity.io/mcp",
+    //     "headers": {
+    //         "Authorization": "Token $ORCASECURITY_API_TOKEN"
+    //     }
+    // },
     // NOTE: requires storybook on local
     "storybook": {
         "type": "http",

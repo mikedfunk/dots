@@ -41,6 +41,8 @@ vim.keymap.set("n", "]B", "<Cmd>BufferLineMoveNext<CR>", { noremap = true, desc 
 
 vim.keymap.del("n", "H")
 vim.keymap.del("n", "L")
+-- Free Ctrl-L for Neovim 0.13 multicursor clear (I use Ctrl-W hjkl for windows)
+vim.keymap.del("n", "<C-l>")
 
 vim.keymap.set("i", "<c-space>", function()
   require("blink.cmp").show()

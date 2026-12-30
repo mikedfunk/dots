@@ -352,6 +352,7 @@ tap "pulkitxm/tap" # quinjet
 # brew "zsh-completions" # tab completions (I install this via my zsh plugin manager instead)
 # brew "zsh-lovers" # https://grml.org/zsh/zsh-lovers.html
 # php has been moved to homebrew-php. In the process, php70 was removed >:( I've switched to phpenv and pecl instead. I don't even know how extensions work in the new homebrew php.
+brew "argocd" # argocd cli for kubernetes gitops
 brew "atlassian/acli/acli" # atlassian CLI for Jira, etc.
 brew "autossh" # ssh that reconnects (I use this a lot for tunnels, etc)
 brew "btop" # another top/atop/glances/htop alternative, apparently the most popular
